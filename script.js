@@ -17,48 +17,56 @@ const increaseBtn = document.getElementById("increaseImageBtn");
 const decreaseBtn = document.getElementById("decreaseImageBtn");
 const removeBtn = document.getElementById("removeImageBtn");
 
-let currentWidth = 700;
+const baseImage = document.getElementById("banskoImage");
+let currentWidth = baseImage ? baseImage.width : 700;
+
 const step = 50;
 const maxWidth = 1000;
 const minWidth = 200;
 
 function createImage() {
   const img = document.createElement("img");
-  img.id = "banskoImage";
   img.src = "./bansko.jpg";
   img.alt = "Гірськолижний курорт Банско";
   img.width = currentWidth;
   return img;
 }
 
+function syncWidthForAllImages() {
+  const images = imageContainer.querySelectorAll("img");
+  images.forEach((img) => {
+    img.width = currentWidth;
+  });
+}
+
 addBtn.addEventListener("click", function () {
-  let img = document.getElementById("banskoImage");
-  if (!img) {
-    img = createImage();
-    imageContainer.innerHTML = "";
-    imageContainer.appendChild(img);
-  }
+  const newImg = createImage();
+  imageContainer.appendChild(newImg);
 });
 
 increaseBtn.addEventListener("click", function () {
-  const img = document.getElementById("banskoImage");
-  if (!img) return;
+  const images = imageContainer.querySelectorAll("img");
+  if (!images.length) return;
+
   if (currentWidth + step <= maxWidth) {
     currentWidth += step;
-    img.width = currentWidth;
+    syncWidthForAllImages();
   }
 });
 
 decreaseBtn.addEventListener("click", function () {
-  const img = document.getElementById("banskoImage");
-  if (!img) return;
+  const images = imageContainer.querySelectorAll("img");
+  if (!images.length) return;
+
   if (currentWidth - step >= minWidth) {
     currentWidth -= step;
-    img.width = currentWidth;
+    syncWidthForAllImages();
   }
 });
 
 removeBtn.addEventListener("click", function () {
-  const img = document.getElementById("banskoImage");
-  if (img) img.remove();
+  const lastImg = imageContainer.querySelector("img:last-of-type");
+  if (lastImg) {
+    lastImg.remove();
+  }
 });
